@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h3 class="mb-3">Doctors</h3>
+
+    <!-- FORM -->
+    <form method="POST" action="/add_doctor" class="row g-2 mb-4">
+
+        <div class="col-md-3">
+            <input type="text" name="name" class="form-control" placeholder="Doctor Name" required>
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="specialization" class="form-control" placeholder="Specialization" required>
+        </div>
+
+        <div class="col-md-2">
+            <select name="availability" class="form-control">
+                <option>Available</option>
+                <option>Not Available</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <input type="text" name="timing" class="form-control" placeholder="Timing">
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-success w-100">Add</button>
+        </div>
+
+    </form>
+
+    <!-- TABLE -->
+    <table class="table table-bordered table-striped">
+
+        <tr class="table-dark">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Availability</th>
+            <th>Timing</th>
+        </tr>
+
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+
+            <td>
+                {% if d[3] == 'Available' %}
+                    <span class="badge bg-success">Available</span>
+                {% else %}
+                    <span class="badge bg-danger">Not Available</span>
+                {% endif %}
+            </td>
+
+            <td>{{ d[4] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/dashboard" class="btn btn-secondary">Back</a>
+
+</div>
+
+</body>
+</html>

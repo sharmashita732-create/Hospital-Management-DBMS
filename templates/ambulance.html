@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Ambulance Booking</h3>
+
+<form method="POST" action="/book_ambulance" class="row g-2 mb-3">
+
+    <input class="col form-control" name="name" placeholder="Patient Name" required>
+    <input class="col form-control" name="location" placeholder="Location" required>
+    <input class="col form-control" name="phone" placeholder="Phone" required>
+
+    <button class="btn btn-danger col-2">Book</button>
+</form>
+
+<table class="table table-bordered">
+<tr>
+    <th>ID</th><th>Name</th><th>Location</th><th>Phone</th><th>Status</th>
+</tr>
+
+{% for a in ambulance %}
+<tr>
+    <td>{{ a[0] }}</td>
+    <td>{{ a[1] }}</td>
+    <td>{{ a[2] }}</td>
+    <td>{{ a[3] }}</td>
+
+    <td>
+        {% if a[4] == 'Booked' %}
+            <span class="text-warning">Booked</span>
+        {% elif a[4] == 'On The Way' %}
+            <span class="text-primary">On The Way</span>
+        {% else %}
+            <span class="text-success">Completed</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

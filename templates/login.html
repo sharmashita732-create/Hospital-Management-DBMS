@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .login-card {
+            position: relative;
+            width: 420px;
+            padding: 40px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .btn-custom {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .btn-custom:hover {
+            background: #0b5ed7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <h2 class="text-center mb-4">NovaMED Hospital</h2>
+
+    <!-- 🔥 ERROR MESSAGE -->
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
+        <input type="password" name="password" class="form-control mb-4" placeholder="Password" required>
+
+        <button class="btn btn-custom w-100">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

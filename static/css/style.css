@@ -1,0 +1,56 @@
+body {
+    font-family: 'Segoe UI';
+    background: #f4f7fc;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #0d6efd;
+    position: fixed;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #0b5ed7;
+}
+
+/* Content */
+.content {
+    margin-left: 220px;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+    position: relative;
+}
+
+.card-icon {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 30px;
+    color: #0d6efd;
+}
+
+/* Login */
+.login-body {
+    background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3') no-repeat center;
+    background-size: cover;
+}
+
+.login-box {
+    width: 350px;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
